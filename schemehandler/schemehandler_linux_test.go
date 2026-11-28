@@ -515,7 +515,7 @@ func TestForwardRunsThePreviousEntrysExec(t *testing.T) {
 	h, _ := newLinux(t, testConfig(), "")
 	out := filepath.Join(t.TempDir(), "out")
 	write(t, filepath.Join(under(h, "system"), "applications", "other.desktop"),
-		"[Desktop Entry]\nName=Other\nExec="+desktopentry.Exec("sh", "-c", `printf %s "$1" > "$0"`, out)+" %u\n")
+		"[Desktop Entry]\nName=Other\nExec="+desktopentry.Exec("sh", "-c", `printf %s "$1" > "$0.tmp" && mv "$0.tmp" "$0"`, out)+" %u\n")
 	h.spawn = hostfile.Spawn
 	link := "nxm://x/mods/1?a=$(id)&b"
 	if err := h.Forward(link, "other.desktop"); err != nil {
