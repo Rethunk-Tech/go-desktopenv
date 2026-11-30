@@ -16,6 +16,11 @@ func FuzzSplitExec(f *testing.F) {
 		Exec("/path/with space/app", "", "a%b"),
 		Exec("/usr/bin/app", "tab\there", "line\nbreak", "ret\r"),
 		Exec(`C:\Program Files\app`, `"quoted"`, `$HOME`, "`tick`", "a|b", "c&d"),
+		Exec("/usr/bin/app", "hello world", "%u"),
+		Exec("", "", ""),
+		Exec("/path/with space/app", "a%b", `\$"`),
+		Exec("app", "\t", "\n"),
+		Exec(`C:\Program Files\app`, "a|b", "c;d"),
 		"",
 		`"`,
 		`\`,
@@ -38,26 +43,6 @@ func FuzzSplitExec(f *testing.F) {
 		for i := range args {
 			if got[i] != args[i] {
 				t.Fatalf("SplitExec(Exec(SplitExec(%q)))[%d]: got %q want %q", value, i, got[i], args[i])
-			}
-		}
-	})
-}
-
-func FuzzExec(f *testing.F) {
-	f.Add("/usr/bin/app", "hello world", "%u")
-	f.Add("", "", "")
-	f.Add("/path/with space/app", "a%b", `\$"`)
-	f.Add("app", "\t", "\n")
-	f.Add(`C:\Program Files\app`, "a|b", "c;d")
-	f.Fuzz(func(t *testing.T, a, b, c string) {
-		in := []string{a, b, c}
-		got := SplitExec(Exec(in...))
-		if len(got) != 3 {
-			t.Fatalf("SplitExec(Exec(%q)) length: got %d\n%q", in, len(got), got)
-		}
-		for i := range in {
-			if got[i] != in[i] {
-				t.Fatalf("SplitExec(Exec(%q))[%d]: got %q want %q", in, i, got[i], in[i])
 			}
 		}
 	})
