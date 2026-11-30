@@ -70,7 +70,10 @@ func FuzzListsMime(f *testing.F) {
 }
 
 func FuzzCheckDesktopID(f *testing.F) {
-	for _, s := range []string{"org.example.App.desktop", "app.desktop", "", ".", "..", ".desktop", "a/b.desktop", `a\b.desktop`, "foo"} {
+	for _, s := range badDesktopIDs {
+		f.Add(s)
+	}
+	for _, s := range []string{"org.example.App.desktop", "app.desktop", "foo"} {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, id string) {

@@ -6,9 +6,11 @@ import (
 )
 
 func FuzzFromPOSIX(f *testing.F) {
-	for _, s := range []string{"de_DE.UTF-8@euro", "en_US.UTF-8", "fr", "C", "POSIX", "C.UTF-8", "", "zh_CN.UTF-8", "en@quot"} {
+	for s := range posixCases {
 		f.Add(s)
 	}
+	f.Add("zh_CN.UTF-8")
+	f.Add("en@quot")
 	f.Fuzz(func(t *testing.T, v string) {
 		got := FromPOSIX(v)
 		if strings.ContainsAny(got, ".@") {

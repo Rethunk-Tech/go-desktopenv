@@ -69,17 +69,19 @@ func TestForwardArgvKeepsMetacharactersInOneElement(t *testing.T) {
 	}
 }
 
+var commandLineCases = map[string][]string{
+	`a "b c" d`:        {"a", "b c", "d"},
+	`"a\"b" c`:         {`a"b`, "c"},
+	`a\\\"b`:           {`a\"b`},
+	`"C:\dir\\" x`:     {`C:\dir\`, "x"},
+	`a\b  ""`:          {`a\b`, ""},
+	`a\`:               {`a\`},
+	"  tab\tseparated": {"tab", "separated"},
+}
+
 func TestCommandLineToArgv(t *testing.T) {
 	t.Parallel()
-	for in, want := range map[string][]string{
-		`a "b c" d`:        {"a", "b c", "d"},
-		`"a\"b" c`:         {`a"b`, "c"},
-		`a\\\"b`:           {`a\"b`},
-		`"C:\dir\\" x`:     {`C:\dir\`, "x"},
-		`a\b  ""`:          {`a\b`, ""},
-		`a\`:               {`a\`},
-		"  tab\tseparated": {"tab", "separated"},
-	} {
+	for in, want := range commandLineCases {
 		if got := commandLineToArgv(in); !reflect.DeepEqual(got, want) {
 			t.Errorf("%s: %q, want %q", in, got, want)
 		}
@@ -116,9 +118,12 @@ func TestCheckSchemeAcceptsRFC3986Bytes(t *testing.T) {
 	}
 }
 
+const nexusLink = "nxm://stardewvalley/mods/21297/files/90031?key=abc-DEF_1&expires=1700000000&user_id=123"
+
+var cmdUnsafeLinks = []string{`nxm://g/1"&calc`, "nxm://g/1\r\ncalc", "nxm://g/%PATH%", "nxm://g/1 2"}
+
 func TestWindowsForwardEscapesTheLinkForACmdHandler(t *testing.T) {
 	saved := previousID(`cmd /c start "" "%1"`, "", "")
-	nexusLink := "nxm://stardewvalley/mods/21297/files/90031?key=abc-DEF_1&expires=1700000000&user_id=123"
 	_, args, err := windowsForwardArgv(saved, nexusLink)
 	if err != nil {
 		t.Fatal(err)
@@ -131,7 +136,7 @@ func TestWindowsForwardEscapesTheLinkForACmdHandler(t *testing.T) {
 	if err != nil || args[len(args)-1] != "nxm://g/mods/1^&calc^|whoami^>x" {
 		t.Fatalf("injection not escaped: %q, %v", args, err)
 	}
-	for _, bad := range []string{`nxm://g/1"&calc`, "nxm://g/1\r\ncalc", "nxm://g/%PATH%", "nxm://g/1 2"} {
+	for _, bad := range cmdUnsafeLinks {
 		if _, _, err := windowsForwardArgv(saved, bad); err == nil {
 			t.Errorf("%q went to cmd.exe", bad)
 		}
@@ -144,10 +149,12 @@ func TestWindowsForwardEscapesTheLinkForACmdHandler(t *testing.T) {
 	}
 }
 
+var nonURLs = []string{"--gpu-launcher=sh", "-x", "", "/etc/passwd", "1http://x"}
+
 func TestForwardRefusesNonURL(t *testing.T) {
 	t.Parallel()
 	exec := func(string) (string, error) { return "browser %u", nil }
-	for _, link := range []string{"--gpu-launcher=sh", "-x", "", "/etc/passwd", "1http://x"} {
+	for _, link := range nonURLs {
 		if _, _, err := linuxForwardArgv("b.desktop", link, exec); err == nil {
 			t.Errorf("linux accepted %q", link)
 		}

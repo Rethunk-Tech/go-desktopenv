@@ -8,12 +8,9 @@ import (
 func FuzzFlatpakApp(f *testing.F) {
 	f.Add("h/u", "com.valvesoftware.Steam")
 	f.Add("", "x")
-	f.Add("h/u", "")
-	f.Add("h/u", ".")
-	f.Add("h/u", "..")
-	f.Add("h/u", "../../.local/bin")
-	f.Add("h/u", "a/b")
-	f.Add("h/u", "/etc")
+	for _, appID := range escapingAppIDs {
+		f.Add("h/u", appID)
+	}
 	f.Fuzz(func(t *testing.T, home, appID string) {
 		got := FlatpakApp(home, appID)
 		if got == "" {

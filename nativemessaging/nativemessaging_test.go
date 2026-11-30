@@ -6,22 +6,23 @@ import (
 	"testing"
 )
 
+var nameCases = []struct {
+	name string
+	ok   bool
+}{
+	{"com.example.host", true},
+	{"a_b.c1", true},
+	{"z0.9_host", true},
+	{"Com.Example", false},
+	{"my-host", false},
+	{"host.", false},
+	{".host", false},
+	{"a..b", false},
+	{"", false},
+}
+
 func TestCheckName(t *testing.T) {
-	tests := []struct {
-		name string
-		ok   bool
-	}{
-		{"com.example.host", true},
-		{"a_b.c1", true},
-		{"z0.9_host", true},
-		{"Com.Example", false},
-		{"my-host", false},
-		{"host.", false},
-		{".host", false},
-		{"a..b", false},
-		{"", false},
-	}
-	for _, tt := range tests {
+	for _, tt := range nameCases {
 		err := (Host{Name: tt.name}).checkName()
 		if tt.ok {
 			if err != nil {

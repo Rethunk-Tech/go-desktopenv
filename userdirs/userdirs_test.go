@@ -110,6 +110,8 @@ func TestHostFolders(t *testing.T) {
 	}
 }
 
+var escapingAppIDs = []string{"", ".", "..", "../../.local/bin", "a/b", "/etc"}
+
 func TestFlatpakApp(t *testing.T) {
 	t.Parallel()
 	home := filepath.Join("h", "u")
@@ -119,7 +121,7 @@ func TestFlatpakApp(t *testing.T) {
 	if got := FlatpakApp("", "x"); got != "" {
 		t.Errorf("empty home: %q", got)
 	}
-	for _, appID := range []string{"", ".", "..", "../../.local/bin", "a/b", "/etc"} {
+	for _, appID := range escapingAppIDs {
 		if got := FlatpakApp(home, appID); got != "" {
 			t.Errorf("appID %q escapes .var/app: %q", appID, got)
 		}

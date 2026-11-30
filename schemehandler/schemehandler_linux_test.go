@@ -604,8 +604,10 @@ func TestOwnerRejectsANonScheme(t *testing.T) {
 	}
 }
 
+var badDesktopIDs = []string{"", ".", "..", ".desktop", "a/b.desktop", `a\b.desktop`, "../x.desktop", "App", "../.."}
+
 func TestNewRefusesADesktopIDThatIsNotAFileName(t *testing.T) {
-	for _, id := range []string{"", ".", "..", ".desktop", "a/b.desktop", `a\b.desktop`, "../x.desktop", "App", "../.."} {
+	for _, id := range badDesktopIDs {
 		cfg := testConfig()
 		cfg.DesktopID = id
 		if _, err := New(cfg); err == nil {

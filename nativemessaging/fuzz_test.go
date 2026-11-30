@@ -83,9 +83,10 @@ func FuzzStateOf(f *testing.F) {
 }
 
 func FuzzCheckName(f *testing.F) {
-	for _, n := range []string{"com.example.host", "a_b.c1", "Com.Example", "my-host", "host.", ".host", "a..b", "", "org.example.app"} {
-		f.Add(n)
+	for _, c := range nameCases {
+		f.Add(c.name)
 	}
+	f.Add("org.example.app")
 	f.Fuzz(func(t *testing.T, name string) {
 		err := (Host{Name: name}).checkName()
 		if err == nil {

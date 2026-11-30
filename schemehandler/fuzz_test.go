@@ -6,13 +6,10 @@ import (
 )
 
 func FuzzCommandLineToArgv(f *testing.F) {
+	for s := range commandLineCases {
+		f.Add(s)
+	}
 	for _, s := range []string{
-		`a "b c" d`,
-		`"a\"b" c`,
-		`a\\\"b`,
-		`"C:\dir\\" x`,
-		`a\b  ""`,
-		"  tab\tseparated",
 		`"C:\Vortex\Vortex.exe" "%1"`,
 		`"C:\Program Files\Nexus Mods\Vortex.exe" "%1"`,
 		"",
@@ -37,15 +34,13 @@ func FuzzCommandLineToArgv(f *testing.F) {
 }
 
 func FuzzCheckLink(f *testing.F) {
+	for _, s := range nonURLs {
+		f.Add(s)
+	}
 	for _, s := range []string{
 		"nxm://skyrim/mods/1/files/2",
 		"http://example.com",
 		"https://x",
-		"--gpu-launcher=sh",
-		"-x",
-		"",
-		"/etc/passwd",
-		"1http://x",
 		"nxm:",
 		"://x",
 	} {
@@ -87,15 +82,10 @@ func FuzzSplitPrevious(f *testing.F) {
 }
 
 func FuzzEscapeForCmd(f *testing.F) {
-	for _, s := range []string{
-		"nxm://stardewvalley/mods/21297/files/90031?key=abc-DEF_1&expires=1700000000&user_id=123",
-		"nxm://g/mods/1&calc|whoami>x",
-		`nxm://g/1"&calc`,
-		"nxm://g/1\r\ncalc",
-		"nxm://g/%PATH%",
-		"nxm://g/1 2",
-		"nxm://g/mods/1?a=%20b",
-	} {
+	f.Add(nexusLink)
+	f.Add("nxm://g/mods/1&calc|whoami>x")
+	f.Add("nxm://g/mods/1?a=%20b")
+	for _, s := range cmdUnsafeLinks {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, link string) {
