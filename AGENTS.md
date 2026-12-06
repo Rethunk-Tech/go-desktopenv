@@ -32,8 +32,7 @@ Sixteen packages a packaged Go desktop app uses to reach its desktop. It imports
 
 ## Gate
 
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH. The `windows-latest` test job is the only place
+`gate` is the command. The `windows-latest` test job is the only place
 Windows-only behaviour runs: `nowindow`'s and `lnk`'s tests, the case-folded home test in `userdirs`, and the
 `locale`'s Windows tag-form test, the registry tests of `schemehandler` and `nativemessaging`, which write under a fresh `HKCU\Software\DesktopEnvTest…` key, `autostart`'s HKCU Run tests (a `DesktopEnvAutostartTest…` value), `reveal`'s explorer quoting test and `wallpaper`'s Desktop Wallpaper registry read. `portal`'s D-Bus tests
 and `flatpak`'s fake-`flatpak-spawn` tests run only on Linux (build tags `linux`, `unix`). `crosscompile` vets for
