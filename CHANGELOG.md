@@ -6,6 +6,8 @@ Notable changes to `go-desktopenv`. The format follows
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-15
+
 ### Changed
 
 - Bumped `go-safefs` to v0.10.1 and refreshed Go module and CI pins.
