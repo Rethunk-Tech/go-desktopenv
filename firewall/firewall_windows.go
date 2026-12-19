@@ -260,7 +260,7 @@ func Elevate(exe, args string) error {
 	}
 	info := shellExecuteInfo{Mask: seeMaskNoCloseProcess, Verb: verb, File: file, Parameters: params}
 	info.Size = uint32(unsafe.Sizeof(info))
-	if r, _, callErr := shellExecuteEx.Call(uintptr(unsafe.Pointer(&info))); r == 0 { //nolint:gosec // G103: ShellExecuteEx takes a pointer to the info struct
+	if r, _, callErr := shellExecuteEx.Call(uintptr(unsafe.Pointer(&info))); r == 0 {
 		return fmt.Errorf("start the elevated firewall step: %w", callErr)
 	}
 	defer func() { _ = windows.CloseHandle(info.Process) }()
