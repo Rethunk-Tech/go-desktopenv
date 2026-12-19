@@ -50,7 +50,7 @@ type manifest struct {
 func readManifest(t *testing.T, path string) manifest {
 	t.Helper()
 	var m manifest
-	b, err := os.ReadFile(path) //nolint:gosec // G304: a path under the test's own temp folder
+	b, err := os.ReadFile(path)
 	if err != nil || json.Unmarshal(b, &m) != nil {
 		t.Fatalf("%s: %s, %v", path, b, err)
 	}
@@ -134,7 +134,7 @@ func inFlatpak(t *testing.T) {
 	t.Helper()
 	bin := t.TempDir()
 	spawn := filepath.Join(bin, "flatpak-spawn")
-	if err := os.WriteFile(spawn, []byte("#!/bin/sh\n[ \"$1\" = --host ] || exit 99\nshift\nexec \"$@\"\n"), 0o700); err != nil { //nolint:gosec // G306: the fake must be executable
+	if err := os.WriteFile(spawn, []byte("#!/bin/sh\n[ \"$1\" = --host ] || exit 99\nshift\nexec \"$@\"\n"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
@@ -151,7 +151,7 @@ func TestFlatpakWritesHostManifestsThatStartTheAppThroughFlatpak(t *testing.T) {
 		t.Fatal(err)
 	}
 	wrapper := filepath.Join(home, ".var", "app", "org.example.App", "native-host")
-	b, err := os.ReadFile(wrapper) //nolint:gosec // G304: a path under the test's own temp folder
+	b, err := os.ReadFile(wrapper)
 	if err != nil || !strings.Contains(string(b), `exec flatpak run '--command=my app' org.example.App "$@"`) {
 		t.Fatalf("wrapper %q, %v", b, err)
 	}

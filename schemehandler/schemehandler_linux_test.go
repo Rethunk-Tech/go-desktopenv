@@ -74,7 +74,7 @@ func under(h *Handler, name string) string { return filepath.Join(filepath.Dir(h
 
 func read(t *testing.T, path string) string {
 	t.Helper()
-	b, err := os.ReadFile(path) //nolint:gosec // G304: a path under the test's own temp folder
+	b, err := os.ReadFile(path)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		t.Fatal(err)
 	}
@@ -437,7 +437,7 @@ func inFlatpak(t *testing.T) (*Handler, *recorder, string) {
 	bin := t.TempDir()
 	launched := filepath.Join(bin, "launched")
 	write(t, filepath.Join(bin, "gio"), "#!/bin/sh\nprintf '%s\\n' \"$@\" > "+launched+"\n")
-	if err := os.Chmod(filepath.Join(bin, "gio"), 0o700); err != nil { //nolint:gosec // G302: the fake gio must be executable
+	if err := os.Chmod(filepath.Join(bin, "gio"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))

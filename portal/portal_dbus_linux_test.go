@@ -25,7 +25,7 @@ func TestMain(m *testing.M) {
 	// The live check needs the real session bus, not a private one.
 	if os.Getenv(busMarker) == "" && os.Getenv("DESKTOPENV_LIVE_PORTAL") != "1" {
 		if run, err := exec.LookPath("dbus-run-session"); err == nil {
-			cmd := exec.CommandContext(context.Background(), run, append([]string{"--", os.Args[0]}, os.Args[1:]...)...) //nolint:gosec // G204: re-runs this test binary
+			cmd := exec.CommandContext(context.Background(), run, append([]string{"--", os.Args[0]}, os.Args[1:]...)...)
 			cmd.Env = append(os.Environ(), busMarker+"=1")
 			cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
 			if err := cmd.Run(); err != nil {

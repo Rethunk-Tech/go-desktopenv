@@ -10,7 +10,7 @@ import (
 func TestListReadsFcList(t *testing.T) {
 	dir := t.TempDir()
 	script := "#!/bin/sh\nprintf 'Open Sans\\nDejaVu Sans,DejaVu Sans Mono\\n'\n"
-	if err := os.WriteFile(filepath.Join(dir, "fc-list"), []byte(script), 0o700); err != nil { //nolint:gosec // G306: the test script must be executable
+	if err := os.WriteFile(filepath.Join(dir, "fc-list"), []byte(script), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir)

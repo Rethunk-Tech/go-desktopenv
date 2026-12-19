@@ -17,7 +17,7 @@ func TestOpenStartsTheFileManager(t *testing.T) {
 	// A script, not a symlink to true: a coreutils multicall binary (Ubuntu 26.04's) refuses to
 	// run under another name.
 	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\nexit 0\n"), 0o700); err != nil { //nolint:gosec // G306: the fake must be executable
+	if err := os.WriteFile(filepath.Join(dir, name), []byte("#!/bin/sh\nexit 0\n"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir)

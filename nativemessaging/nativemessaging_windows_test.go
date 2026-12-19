@@ -51,7 +51,7 @@ func TestInstallPointsEveryBrowserAtItsManifestAndUninstallUndoesIt(t *testing.T
 			AllowedOrigins    []string `json:"allowed_origins"`
 			AllowedExtensions []string `json:"allowed_extensions"`
 		}
-		body, err := os.ReadFile(path) //nolint:gosec // G304: the manifest the test just wrote
+		body, err := os.ReadFile(path)
 		if err != nil || json.Unmarshal(body, &m) != nil || m.Path != h.Path {
 			t.Fatalf("%s -> %s: %s, %v", b.name, path, body, err)
 		}

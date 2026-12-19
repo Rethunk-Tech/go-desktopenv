@@ -183,16 +183,16 @@ func TestFlatpakWriteIgnoresALinkAtTheOldTempName(t *testing.T) {
 	}
 	h := Host{Run: func(_ string, args ...string) (string, error) {
 		i := slices.Index(args, "-c")
-		out, err := exec.CommandContext(t.Context(), "sh", args[i:]...).Output() //nolint:gosec // G204: the test runs the host script on this machine
+		out, err := exec.CommandContext(t.Context(), "sh", args[i:]...).Output()
 		return string(out), err
 	}}
 	if err := h.Write(target, []byte("new"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(victim); string(b) != "keep" { //nolint:gosec // G304: a path under the test's own temp folder
+	if b, _ := os.ReadFile(victim); string(b) != "keep" {
 		t.Fatalf("the link target was overwritten: %q", b)
 	}
-	if b, _ := os.ReadFile(target); string(b) != "new" { //nolint:gosec // G304: a path under the test's own temp folder
+	if b, _ := os.ReadFile(target); string(b) != "new" {
 		t.Fatalf("target = %q", b)
 	}
 	// Windows has no permission bits: Stat reports 0o666 whatever chmod did.

@@ -11,7 +11,7 @@ import (
 )
 
 func frame(body string) []byte {
-	return append(binary.NativeEndian.AppendUint32(nil, uint32(len(body))), body...) //nolint:gosec // G115: test bodies are short
+	return append(binary.NativeEndian.AppendUint32(nil, uint32(len(body))), body...)
 }
 
 func TestWriteThenReadRoundTrips(t *testing.T) {
